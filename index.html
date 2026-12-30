@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Terms of Service – WordBattle</title>
@@ -43,12 +43,52 @@
         ul {
             padding-left: 20px;
         }
+
+        .language-switcher {
+            display: flex;
+            justify-content: flex-end;
+            gap: 4px;
+            margin-bottom: 24px;
+        }
+        .language-switcher[hidden], section[hidden], hr[hidden] {
+            display: none;
+        }
+        .language-switcher button {
+            font: inherit;
+            font-size: 14px;
+            line-height: 1.4;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fff;
+            color: #222;
+            cursor: pointer;
+        }
+        .language-switcher button[aria-pressed="true"] {
+            background: #1565c0;
+            border-color: #1565c0;
+            color: #fff;
+        }
+        .language-switcher button:focus-visible {
+            outline: 2px solid #1565c0;
+            outline-offset: 2px;
+        }
+        @media (max-width: 480px) {
+            .container { padding: 24px 16px; }
+        }
     </style>
 </head>
 <body>
 <div class="container">
 
-    <h1>Terms of Service – WordBattle</h1>
+<nav class="language-switcher" aria-label="Language" hidden>
+    <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+    <button type="button" data-language="uk" lang="uk" aria-label="Українська" aria-pressed="false">UA</button>
+    <button type="button" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+</nav>
+
+<section lang="en">
+<h1>Terms of Service – WordBattle</h1>
     <p class="lang">Language: English (en)</p>
 
     <h2>English</h2>
@@ -83,10 +123,13 @@
     <h3>7. Contact</h3>
     <p>If you have any questions about these Terms, please contact:</p>
     <p><strong>semantica.dev@gmail.com</strong></p>
+</section>
 
-    <hr>
+<hr>
 
-    <h2>Українська</h2>
+<section lang="uk">
+    <h1>Умови використання – WordBattle</h1>
+<h2>Українська</h2>
 	<p class="lang">Language: Ukrainian (uk)</p>
     <p>Ласкаво просимо до <strong>WordBattle</strong>.</p>
 	
@@ -119,10 +162,13 @@
     <h3>7. Контакти</h3>
     <p>Якщо у вас є запитання щодо цих Умов, зв’яжіться з нами:</p>
     <p><strong>semantica.dev@gmail.com</strong></p>
+</section>
 
-    <hr>
+<hr>
 
-    <h2>Русский</h2>
+<section lang="ru">
+    <h1>Условия использования – WordBattle</h1>
+<h2>Русский</h2>
 	<p class="lang">Language: Russian (ru)</p>
 	
     <p>Добро пожаловать в <strong>WordBattle</strong>.</p>
@@ -155,7 +201,33 @@
     <h3>7. Контакты</h3>
     <p>Если у вас есть вопросы по этим Условиям, свяжитесь с нами:</p>
     <p><strong>semantica.dev@gmail.com</strong></p>
+</section>
 
 </div>
+<script>
+    (function () {
+        const switcher = document.querySelector('.language-switcher');
+        const buttons = switcher.querySelectorAll('button[data-language]');
+        const sections = document.querySelectorAll('.container > section[lang]');
+        const separators = document.querySelectorAll('.container > hr');
+
+        function selectLanguage(language) {
+            sections.forEach(section => {
+                section.hidden = section.lang !== language;
+            });
+            buttons.forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.language === language));
+            });
+            separators.forEach(separator => { separator.hidden = true; });
+            document.documentElement.lang = language;
+        }
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => selectLanguage(button.dataset.language));
+        });
+        selectLanguage('en');
+        switcher.hidden = false;
+    }());
+</script>
 </body>
 </html>
